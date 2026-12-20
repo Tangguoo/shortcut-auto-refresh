@@ -19,7 +19,9 @@ This setup assumes your loopback/VPN is already running all the time (for exampl
 
 ## Step 1: Download and import the shortcut
 
-1. Download [`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut) on your iPhone.
+1. Download the file for your iOS version on your iPhone:
+   - **iOS 27 or later:** [`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut) — automation trigger built in.
+   - **iOS 26 and earlier:** [`auto-refresh-ios26.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh-ios26.shortcut) — no built-in trigger; set up a Personal Automation in Step 4B.
 2. Open the downloaded file. The Shortcuts app will show an import preview.
 3. Tap **Add Shortcut**.
 
@@ -51,7 +53,7 @@ After this one-time fix, the shortcut is bound to your own LiveContainer and wor
 
 If the counters did not reset, refresh manually once with **Refresh All** in SideStore to confirm the loopback and sign-in are fine, then test the shortcut again.
 
-## Step 4: Automation is already built in (iOS 27)
+## Step 4A: iOS 27 or later — automation is already built in
 
 On iOS 27 the automation trigger lives inside the shortcut itself. This shortcut already includes it:
 
@@ -68,6 +70,20 @@ Notes:
 - Every 2 days is plenty: the signature lasts 7 days, so even if one run fails you still have days of buffer.
 - Check **My Apps** once in a while. If the counter ever drops below 3 days, refresh manually and check the loopback.
 
+## Step 4B: iOS 26 and earlier — set up a Personal Automation
+
+iOS 26 cannot store the trigger inside the shortcut, so create a Personal Automation once. Example: every day at 5:00 AM.
+
+1. Open the **Shortcuts** app and go to the **Automation** tab.
+2. Tap **+** in the top right, then **Create Personal Automation**.
+3. Choose **Time of Day**.
+4. Set the time to **5:00 AM**, **Repeat: Daily**.
+5. Select **Run Immediately** (not "Ask Before Running").
+6. Tap **Next**, choose the **auto-refresh** shortcut, then **Done**.
+7. Keep **Notify When Run** on for the first few days to confirm it fires, then turn it off if you like.
+
+Daily is safer than every 2 days on iOS 26 because the automation cannot be bundled and checked as easily; the 7-day signature gives you plenty of buffer either way. Keep the phone charging, on Wi-Fi / local network, with your loopback/VPN on overnight.
+
 ## Troubleshooting
 
 - **Unknown Action after import** — do Step 2. This is expected once per device.
@@ -78,8 +94,10 @@ Notes:
 
 ## Files
 
-- `auto-refresh.shortcut` — the signed shortcut, ready to import.
-- `auto-refresh.plist` — the same shortcut as XML source, for inspection or editing.
+- `auto-refresh.shortcut` — iOS 27+ signed shortcut with built-in automation trigger.
+- `auto-refresh.plist` — XML source of the iOS 27+ version.
+- `auto-refresh-ios26.shortcut` — iOS 26 and earlier signed shortcut, no built-in trigger.
+- `auto-refresh-ios26.plist` — XML source of the iOS 26 version.
 
 ---
 
@@ -104,7 +122,9 @@ Notes:
 
 ## 第一步：下載並導入捷徑
 
-1. 在 iPhone 上下載 [`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut)。
+1. 在 iPhone 上下載對應你 iOS 版本的檔案：
+   - **iOS 27 或更新：**[`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut) —— 自動化觸發已內建。
+   - **iOS 26 或更舊：**[`auto-refresh-ios26.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh-ios26.shortcut) —— 沒有內建觸發，照第四步 B 設定個人自動化。
 2. 打開下載的檔案，捷徑 App 會顯示導入預覽。
 3. 點 **加入捷徑**。
 
@@ -136,7 +156,7 @@ LiveContainer 是側載的，用你自己的 Apple ID 簽名，所以 **Refresh 
 
 如果天數沒有重置，先在 SideStore 裡手動點一次 **Refresh All**，確認回環和登入狀態沒問題，再重新測試捷徑。
 
-## 第四步：自動化已內建（iOS 27）
+## 第四步 A：iOS 27 或更新——自動化已內建
 
 iOS 27 的自動化觸發直接寫在捷徑裡面，這個捷徑已經包含：
 
@@ -153,6 +173,20 @@ iOS 27 的自動化觸發直接寫在捷徑裡面，這個捷徑已經包含：
 - 每 2 天一次綽綽有餘：簽名有 7 天，就算某次失敗也還有好幾天緩衝。
 - 偶爾看一眼 **My Apps**。如果天數掉到 3 天以下，立刻手動刷新並檢查回環。
 
+## 第四步 B：iOS 26 或更舊——設定個人自動化
+
+iOS 26 不能把觸發存在捷徑裡，所以要自己建一次個人自動化。範例：每天早上 5:00。
+
+1. 打開 **捷徑** App，切到 **自動化** 分頁。
+2. 點右上角 **+**，再點 **建立個人自動化**。
+3. 選擇 **一天中的時間**。
+4. 時間設 **早上 5:00**，**重複：每天**。
+5. 選 **立即執行**（不要選「執行前詢問」）。
+6. 點 **下一步**，選擇 **auto-refresh** 捷徑，再點 **完成**。
+7. 頭幾天保留 **執行時通知**，確認有觸發，之後可以關掉。
+
+iOS 26 建議每天跑，比每 2 天更穩；簽名有 7 天，緩衝很夠。手機整夜保持充電、連著 Wi-Fi／局域網、回環／VPN 開著。
+
 ## 疑難排解
 
 - **導入後顯示未知的動作** —— 做第二步。每台裝置預期只會遇到一次。
@@ -163,5 +197,7 @@ iOS 27 的自動化觸發直接寫在捷徑裡面，這個捷徑已經包含：
 
 ## 檔案說明
 
-- `auto-refresh.shortcut` —— 已簽名的捷徑檔，可直接導入。
-- `auto-refresh.plist` —— 同一捷徑的 XML 原始碼，方便查看和修改。
+- `auto-refresh.shortcut` —— iOS 27+ 已簽名捷徑，自動化觸發已內建。
+- `auto-refresh.plist` —— iOS 27+ 版 XML 原始碼。
+- `auto-refresh-ios26.shortcut` —— iOS 26 或更舊已簽名捷徑，沒有內建觸發。
+- `auto-refresh-ios26.plist` —— iOS 26 版 XML 原始碼。
