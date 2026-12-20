@@ -103,16 +103,16 @@ Daily is safer than every 2 days on iOS 26 because the automation cannot be bund
 
 # LiveContainer + SideStore 自動續簽捷徑
 
-一個 iOS 27 捷徑，自動刷新你側載的 app，讓免費帳號 7 天簽名永遠不過期。自動化觸發已內建在捷徑裡：**每 2 天早上 5:00** 執行 LiveContainer 的 **Refresh All Apps**、等待 15 秒，然後顯示通知。不用另外設定自動化。
+一個 iOS 27 捷徑，自動刷新你側載的 app，讓免費帳號 7 天簽名永遠不過期。自動化觸發已內建在捷徑裡**：每 2 天早上 5:00** 執行 LiveContainer 的 **Refresh All Apps**、等待 15 秒，然後顯示通知。不用另外設定自動化。
 
 這個設定假設你的回環／VPN 一直開著（例如 Loon 加回環插件 24 小時開啟、手機一直連著局域網）。捷徑本身不會連接或斷開任何 VPN。
 
 ## 支援版本
 
 - **iOS 27 或更新**（iPhone / iPad）：捷徑內建的自動化觸發需要 iOS 27。已在 iOS 27.0.1 測試。
-- **iOS 26 或更舊：**內建觸發不能用。捷徑仍可導入手動執行，但定時刷新要另外建立個人自動化（捷徑 → 自動化 → 一天中的時間 → 立即執行 → 選這個捷徑）。
+- **iOS 26 或更舊**：內建觸發不能用。捷徑仍可導入手動執行，但定時刷新要另外建立個人自動化（捷徑 → 自動化 → 一天中的時間 → 立即執行 → 選這個捷徑）。
 - **LiveContainer + SideStore 合包**，需帶 Refresh All Apps 動作（已用 LiveContainer 3.8.13 / SideStore 0.7.0 測試）。單獨 SideStore 用戶請改用 SideStore 自己的 Refresh All Apps 動作。
-- **回環：**任何已能讓手動 Refresh All 成功的常開回環／VPN（例如 Loon TestFlight 1027 或更早加回環插件；Loon 3.5.4+ 已刪除 IP Rewrite，不能回環）。
+- **回環**：任何已能讓手動 Refresh All 成功的常開回環／VPN（例如 Loon TestFlight 1027 或更早加回環插件；Loon 3.5.4+ 已刪除 IP Rewrite，不能回環）。
 
 ## 前提條件
 
@@ -123,8 +123,8 @@ Daily is safer than every 2 days on iOS 26 because the automation cannot be bund
 ## 第一步：下載並導入捷徑
 
 1. 在 iPhone 上下載對應你 iOS 版本的檔案：
-   - **iOS 27 或更新：**[`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut) —— 自動化觸發已內建。
-   - **iOS 26 或更舊：**[`auto-refresh-ios26.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh-ios26.shortcut) —— 沒有內建觸發，照第四步 B 設定個人自動化。
+   - **iOS 27 或更新**：[`auto-refresh.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut) —— 自動化觸發已內建。
+   - **iOS 26 或更舊**：[`auto-refresh-ios26.shortcut`](https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh-ios26.shortcut) —— 沒有內建觸發，照第四步 B 設定個人自動化。
 2. 打開下載的檔案，捷徑 App 會顯示導入預覽。
 3. 點 **加入捷徑**。
 
@@ -160,10 +160,10 @@ LiveContainer 是側載的，用你自己的 Apple ID 簽名，所以 **Refresh 
 
 iOS 27 的自動化觸發直接寫在捷徑裡面，這個捷徑已經包含：
 
-- **時間：**早上 5:00
-- **重複：**每 2 天
-- **自動化操作：**開
-- **通知：**關
+- **時間**：早上 5:00
+- **重複**：每 2 天
+- **自動化操作**：開
+- **通知**：關
 
 所以導入並修好未知動作（第二步）之後，不用再做任何設定。明天早上 5 點、之後每 2 天，它會自己刷新。想改時間或間隔，打開捷徑點最上面的 05:00 觸發區塊即可。
 
