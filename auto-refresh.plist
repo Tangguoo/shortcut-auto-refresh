@@ -2,11 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>WFQuickActionSurfaces</key>
+	<array/>
 	<key>WFWorkflowActions</key>
 	<array>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>com.kdt.livecontainer.8F6D567X63.RefreshAllIntent</string>
+			<string>com.kdt.livecontainer.R4QC4YNJXR.RefreshAllIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>AppIntentDescriptor</key>
@@ -14,16 +16,16 @@
 					<key>AppIntentIdentifier</key>
 					<string>RefreshAllIntent</string>
 					<key>BundleIdentifier</key>
-					<string>com.kdt.livecontainer.8F6D567X63</string>
+					<string>com.kdt.livecontainer.R4QC4YNJXR</string>
 					<key>Name</key>
 					<string>LiveContainer</string>
 					<key>TeamIdentifier</key>
-					<string>8F6D567X63</string>
+					<string>R4QC4YNJXR</string>
 				</dict>
 				<key>ShowWhenRun</key>
 				<false/>
 				<key>UUID</key>
-				<string>4061D2B1-2105-4A1F-B63A-D6FAA902DAA8</string>
+				<string>30D71491-E5E4-4233-97EA-7C26F4522D06</string>
 			</dict>
 		</dict>
 		<dict>
@@ -31,10 +33,8 @@
 			<string>is.workflow.actions.delay</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>UUID</key>
-				<string>244C72A8-9275-4432-8140-E0CA9B1C943B</string>
 				<key>WFDelayTime</key>
-				<integer>15</integer>
+				<real>15.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -43,7 +43,17 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>43EA38F8-9E93-464C-87B5-DC95468B2F79</string>
+				<string>9AD55616-8E52-4303-BD73-69EA87B50480</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>CurrentDate</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
 				<key>WFNotificationActionBody</key>
 				<string>續簽完成，請確認 LiveContainer 剩餘天數已回到 7 天</string>
 				<key>WFNotificationActionSound</key>
@@ -54,7 +64,9 @@
 		</dict>
 	</array>
 	<key>WFWorkflowClientVersion</key>
-	<string>2700.0.4</string>
+	<string>5037.111</string>
+	<key>WFWorkflowHasOutputFallback</key>
+	<false/>
 	<key>WFWorkflowHasShortcutInputVariables</key>
 	<false/>
 	<key>WFWorkflowIcon</key>
@@ -72,14 +84,68 @@
 	<integer>900</integer>
 	<key>WFWorkflowMinimumClientVersionString</key>
 	<string>900</string>
-	<key>WFWorkflowName</key>
-	<string>自動續簽</string>
 	<key>WFWorkflowOutputContentItemClasses</key>
 	<array/>
+	<key>WFWorkflowTriggers</key>
+	<array>
+		<dict>
+			<key>WFTriggerIdentifier</key>
+			<string>WFTimeOfDayTrigger</string>
+			<key>WFTriggerSerializedParameters</key>
+			<dict>
+				<key>WFRecurrence</key>
+				<dict>
+					<key>calendar</key>
+					<data>
+					eyJsb2NhbGUiOnsiaWRlbnRpZmllciI6Inpo
+					X1RXIiwicHJlZmVyZW5jZXMiOnsibGFuZ3Mi
+					OlsiemgtSGFudC1UVyJdLCJsb2NhbGUiOiJ6
+					aF9UVyIsIjI0aCI6dHJ1ZX0sImN1cnJlbnQi
+					OjF9LCJtaW5pbXVtRGF5c0luRmlyc3RXZWVr
+					IjoxLCJmaXJzdFdlZWtkYXkiOjEsImN1cnJl
+					bnQiOjEsInRpbWVab25lIjp7ImlkZW50aWZp
+					ZXIiOiJBc2lhXC9TaGFuZ2hhaSJ9LCJpZGVu
+					dGlmaWVyIjoiZ3JlZ29yaWFuIn0=
+					</data>
+					<key>daysOfTheMonth</key>
+					<array/>
+					<key>daysOfTheYear</key>
+					<array/>
+					<key>frequency</key>
+					<integer>3</integer>
+					<key>hours</key>
+					<array/>
+					<key>interval</key>
+					<integer>2</integer>
+					<key>matchingPolicy</key>
+					<string>nextTimePreservingSmallerComponents</string>
+					<key>minutes</key>
+					<array/>
+					<key>months</key>
+					<array/>
+					<key>repeatedTimePolicy</key>
+					<string>first</string>
+					<key>seconds</key>
+					<array/>
+					<key>setPositions</key>
+					<array/>
+					<key>weekdays</key>
+					<array/>
+					<key>weeks</key>
+					<array/>
+				</dict>
+				<key>WFTime</key>
+				<date>2026-12-19T21:00:52Z</date>
+			</dict>
+			<key>WFTriggerUUID</key>
+			<string>C0EEFF51-906A-48F5-AF20-CDD2FFB8863C</string>
+		</dict>
+	</array>
 	<key>WFWorkflowTypes</key>
 	<array>
+		<string>Watch</string>
 		<string>NCWidget</string>
-		<string>WatchKit</string>
+		<string>WFWorkflowTypeShowInSearch</string>
 	</array>
 </dict>
 </plist>

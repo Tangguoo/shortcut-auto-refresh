@@ -1,6 +1,6 @@
 # Auto Refresh Shortcut for LiveContainer + SideStore
 
-An iOS Shortcut that refreshes your sideloaded apps every day, so the 7-day free-account signature never expires. It runs **Refresh All Apps** (LiveContainer), waits 15 seconds, then shows a notification.
+An iOS 27 Shortcut that refreshes your sideloaded apps automatically, so the 7-day free-account signature never expires. The automation trigger is built into the shortcut: **every 2 days at 5:00 AM** it runs **Refresh All Apps** (LiveContainer), waits 15 seconds, then shows a notification. No separate automation setup needed.
 
 This setup assumes your loopback/VPN is already running all the time (for example Loon with a loopback plugin, always on, phone always on the local network). The shortcut itself does not connect or disconnect any VPN.
 
@@ -44,33 +44,29 @@ After this one-time fix, the shortcut is bound to your own LiveContainer and wor
 
 If the counters did not reset, refresh manually once with **Refresh All** in SideStore to confirm the loopback and sign-in are fine, then test the shortcut again.
 
-## Step 4: Automate it — every day at 5:00 AM
+## Step 4: Automation is already built in (iOS 27)
 
-Example: run the refresh automatically every morning at **5:00 AM**, so tomorrow and every day after, your apps renew themselves before you wake up.
+On iOS 27 the automation trigger lives inside the shortcut itself. This shortcut already includes it:
 
-1. Open the **Shortcuts** app and go to the **Automation** tab.
-2. Tap **+** in the top right.
-3. Choose **Time of Day**.
-4. Set the time to **5:00 AM**.
-5. Set **Repeat** to **Daily**.
-6. Select **Run Immediately** (not "Run After Confirmation" — otherwise it waits for you to tap, and nothing refreshes).
-7. Tap **Next**.
-8. Choose the **auto-refresh** shortcut.
-9. Tap **Done**.
+- **Time:** 5:00 AM
+- **Repeat:** every 2 days
+- **Run automatically:** on
+- **Notify when run:** off
 
-Notes for the 5:00 AM schedule:
+So after importing and fixing the Unknown Action (Step 2), there is nothing else to set up. Tomorrow at 5:00 AM, and every 2 days after that, it refreshes on its own. To change the time or interval, open the shortcut and tap the 05:00 trigger block at the top.
 
-- Pick a time when the phone is usually charging, on Wi-Fi, and your loopback/VPN is on. 5:00 AM works if the phone stays on the local network overnight.
-- Daily is safer than weekly: the signature lasts 7 days, so even if one morning fails (phone off, no Wi-Fi), you still have several days of buffer.
-- Keep **Notify When Run** on for the first few days so you can confirm it fires, then turn it off if you like. The shortcut also shows its own "續簽完成" notification.
-- Check **My Apps** once in a while. If the counter ever drops below 3 days, refresh manually and check the automation and loopback.
+Notes:
+
+- Keep the phone charging, on Wi-Fi / local network, with your loopback/VPN on overnight.
+- Every 2 days is plenty: the signature lasts 7 days, so even if one run fails you still have days of buffer.
+- Check **My Apps** once in a while. If the counter ever drops below 3 days, refresh manually and check the loopback.
 
 ## Troubleshooting
 
 - **Unknown Action after import** — do Step 2. This is expected once per device.
 - **"You are not signed in" / two-factor error** — open the built-in SideStore once, sign in again under **Settings**, refresh manually, then test the shortcut.
 - **Refresh fails only from the shortcut, manual refresh works** — make sure the loopback/VPN is actually on at the scheduled time, the phone is on Wi-Fi, and try running the shortcut manually while the phone is unlocked. If it still fails, move the automation to a time when you are using the phone.
-- **Nothing happens at 5:00 AM** — check the automation is set to **Daily** and **Run Immediately**, and that the phone was powered on.
+- **Nothing happens at 5:00 AM** — open the shortcut and check the 05:00 trigger block at the top is enabled, and that the phone was powered on.
 - **Counters keep counting down** — the automation is not succeeding. Refresh manually right away so the apps do not expire, then work through the points above.
 
 ## Files
@@ -82,7 +78,7 @@ Notes for the 5:00 AM schedule:
 
 # LiveContainer + SideStore 自動續簽捷徑
 
-一個 iOS 捷徑，每天自動刷新你側載的 app，讓免費帳號 7 天簽名永遠不過期。捷徑會執行 LiveContainer 的 **Refresh All Apps**、等待 15 秒，然後顯示通知。
+一個 iOS 27 捷徑，自動刷新你側載的 app，讓免費帳號 7 天簽名永遠不過期。自動化觸發已內建在捷徑裡：**每 2 天早上 5:00** 執行 LiveContainer 的 **Refresh All Apps**、等待 15 秒，然後顯示通知。不用另外設定自動化。
 
 這個設定假設你的回環／VPN 一直開著（例如 Loon 加回環插件 24 小時開啟、手機一直連著局域網）。捷徑本身不會連接或斷開任何 VPN。
 
@@ -126,33 +122,29 @@ LiveContainer 是側載的，用你自己的 Apple ID 簽名，所以 **Refresh 
 
 如果天數沒有重置，先在 SideStore 裡手動點一次 **Refresh All**，確認回環和登入狀態沒問題，再重新測試捷徑。
 
-## 第四步：設定自動化——每天早上 5 點自動更新
+## 第四步：自動化已內建（iOS 27）
 
-範例：每天早上 **5:00** 自動刷新，明天開始、之後每天，你還沒起床 app 就自己續簽好了。
+iOS 27 的自動化觸發直接寫在捷徑裡面，這個捷徑已經包含：
 
-1. 打開 **捷徑** App，切到 **自動化** 分頁。
-2. 點右上角的 **+**。
-3. 選擇 **一天中的時間**。
-4. 時間設為 **早上 5:00**。
-5. **重複** 選 **每天**。
-6. 選 **立即執行**（不要選「確認後執行」，不然它會等你點確認，什麼都不會刷新）。
-7. 點 **下一步**。
-8. 選擇 **auto-refresh** 捷徑。
-9. 點 **完成**。
+- **時間：**早上 5:00
+- **重複：**每 2 天
+- **自動化操作：**開
+- **通知：**關
 
-早上 5 點排程的注意事項：
+所以導入並修好未知動作（第二步）之後，不用再做任何設定。明天早上 5 點、之後每 2 天，它會自己刷新。想改時間或間隔，打開捷徑點最上面的 05:00 觸發區塊即可。
 
-- 選一個手機通常在充電、連著 Wi-Fi、回環／VPN 開著的時間。手機整夜都在局域網裡的話，早上 5 點沒問題。
-- 每天跑比每週跑穩：簽名有 7 天，就算某天早上失敗（手機關機、沒 Wi-Fi），也還有好幾天緩衝。
-- 頭幾天建議保留 **執行時通知**，確認它有觸發，之後可以關掉。捷徑本身也會顯示「續簽完成」通知。
-- 偶爾看一眼 **My Apps**。如果天數掉到 3 天以下，立刻手動刷新，並檢查自動化和回環。
+注意事項：
+
+- 手機整夜保持充電、連著 Wi-Fi／局域網、回環／VPN 開著。
+- 每 2 天一次綽綽有餘：簽名有 7 天，就算某次失敗也還有好幾天緩衝。
+- 偶爾看一眼 **My Apps**。如果天數掉到 3 天以下，立刻手動刷新並檢查回環。
 
 ## 疑難排解
 
 - **導入後顯示未知的動作** —— 做第二步。每台裝置預期只會遇到一次。
 - **「尚未登入」／兩步驟驗證錯誤** —— 打開內建 SideStore 一次，在 **Settings** 重新登入，手動刷新成功後再測試捷徑。
 - **只有捷徑刷新失敗、手動刷新正常** —— 確認排程時間回環／VPN 真的開著、手機連著 Wi-Fi，並在手機解鎖時手動跑一次捷徑測試。還是不行，就把自動化改到你正在用手機的時間。
-- **早上 5 點什麼都沒發生** —— 檢查自動化是否設為 **每天** 和 **立即執行**，以及當時手機是否開機。
+- **早上 5 點什麼都沒發生** —— 打開捷徑檢查最上面的 05:00 觸發區塊是否啟用，以及當時手機是否開機。
 - **天數一直往下掉** —— 自動化沒有成功。先立刻手動刷新，別讓 app 過期，再逐項檢查上面的問題。
 
 ## 檔案說明
