@@ -4,6 +4,13 @@ An iOS 27 Shortcut that refreshes your sideloaded apps automatically, so the 7-d
 
 This setup assumes your loopback/VPN is already running all the time (for example Loon with a loopback plugin, always on, phone always on the local network). The shortcut itself does not connect or disconnect any VPN.
 
+## Supported versions
+
+- **iOS 27 or later** (iPhone / iPad): the built-in automation trigger inside the shortcut requires iOS 27. Tested on iOS 27.0.1.
+- **iOS 26 and earlier:** the built-in trigger will not work. You can still import the shortcut and run it manually, but for scheduled refresh you must create a separate Personal Automation (Shortcuts → Automation → Time of Day → Run Immediately → choose this shortcut).
+- **LiveContainer + SideStore combined build** with the Refresh All Apps action (tested with LiveContainer 3.8.13 / SideStore 0.7.0). Standalone SideStore users should use SideStore's own Refresh All Apps action instead.
+- **Loopback:** any always-on loopback/VPN setup that already lets manual Refresh All succeed (for example Loon TestFlight 1027 or earlier with a loopback plugin; Loon 3.5.4+ removed IP Rewrite and cannot loop back).
+
 ## Requirements
 
 - LiveContainer + SideStore (the combined build) installed, signed in, and able to refresh manually: open the built-in SideStore, go to **My Apps**, tap **Refresh All**, and confirm the counters go back to **7 DAYS**.
@@ -81,6 +88,13 @@ Notes:
 一個 iOS 27 捷徑，自動刷新你側載的 app，讓免費帳號 7 天簽名永遠不過期。自動化觸發已內建在捷徑裡：**每 2 天早上 5:00** 執行 LiveContainer 的 **Refresh All Apps**、等待 15 秒，然後顯示通知。不用另外設定自動化。
 
 這個設定假設你的回環／VPN 一直開著（例如 Loon 加回環插件 24 小時開啟、手機一直連著局域網）。捷徑本身不會連接或斷開任何 VPN。
+
+## 支援版本
+
+- **iOS 27 或更新**（iPhone / iPad）：捷徑內建的自動化觸發需要 iOS 27。已在 iOS 27.0.1 測試。
+- **iOS 26 或更舊：**內建觸發不能用。捷徑仍可導入手動執行，但定時刷新要另外建立個人自動化（捷徑 → 自動化 → 一天中的時間 → 立即執行 → 選這個捷徑）。
+- **LiveContainer + SideStore 合包**，需帶 Refresh All Apps 動作（已用 LiveContainer 3.8.13 / SideStore 0.7.0 測試）。單獨 SideStore 用戶請改用 SideStore 自己的 Refresh All Apps 動作。
+- **回環：**任何已能讓手動 Refresh All 成功的常開回環／VPN（例如 Loon TestFlight 1027 或更早加回環插件；Loon 3.5.4+ 已刪除 IP Rewrite，不能回環）。
 
 ## 前提條件
 
