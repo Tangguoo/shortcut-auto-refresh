@@ -22,7 +22,7 @@
 
 ## 檔案
 
-- `auto-refresh.shortcut`：捷徑檔（未簽名，iOS 若拒絕導入，照下面步驟在捷徑 App 手動建，動作順序一樣）
+- `auto-refresh.shortcut`：捷徑檔（已簽名，可直接導入；下載連結：https://raw.githubusercontent.com/Tangguoo/shortcut-auto-refresh/main/auto-refresh.shortcut ）
 - `auto-refresh.plist`：同一捷徑的 XML 原始碼，方便查看和修改
 
 ## 自動化
